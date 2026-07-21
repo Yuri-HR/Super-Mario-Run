@@ -4,7 +4,7 @@
 
 Super Mario Run é um jogo *endless runner* inspirado no clássico dinossauro do Chrome (`chrome://dino`), só que com o Mario. Corra, pule os canos verdes e sobreviva o máximo possível. Feito 100% com **HTML, CSS e JavaScript puro**, sem bibliotecas nem frameworks.
 
-![Super Mario Run Screenshot](Super%20Mario%20Run/assets/img/github/background.png)
+![Super Mario Run Screenshot](/assets/img/github/background.png)
 
 ## ✨ Funcionalidades
 
