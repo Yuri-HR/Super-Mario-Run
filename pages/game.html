@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <!--Tags Metas-->
+
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+
+        <!--Links-->
+        <link rel="stylesheet" href="../assets/css/reset.css">
+        <link rel="icon" type="image/png" href="../assets/img/favicon/favicon.png"/>
+        <link rel="stylesheet" href="../assets/css/game/jogo.css"/>
+
+        <!-- Script -->
+        <script defer src="../assets/js/jogo.js"></script>
+
+        <title>Super Mario Run</title>
+    </head>
+    <body>
+        <main>
+            <button type="button" class="topbtn topbtn--left" id="btn-name" title="Trocar nome">👤 Nome</button>
+            <button type="button" class="topbtn topbtn--right" id="btn-difficulty" title="Trocar dificuldade">🎮 Dificuldade</button>
+
+            <header>
+                <span class="hud__item" title="Nome do Jogador">
+                    <img src="../assets/img/cogumelo.png" alt="" class="hud__icon"/>
+                    <span class="player"></span>
+                </span>
+                <span class="hud__item hud__difficulty" title="Dificuldade">
+                    <span class="difficulty-badge">Fácil</span>
+                </span>
+                <span class="hud__item" title="Recorde">
+                    Recorde: <span class="record">0</span>
+                </span>
+                <span class="hud__item" title="Pontuação">
+                    Score: <span class="timer">00</span>
+                </span>
+            </header>
+
+            <div class="game-board">
+
+                <img src="../assets/img/clouds.png" class="clouds" alt=""/>
+                <img src="../assets/img/mario-stop.png" class="mario" alt="Mario"/>
+                <img src="../assets/img/pipe.png" class="pipe" alt=""/>
+
+                <div class="floor"></div>
+
+                <!-- Overlay de início / game over -->
+                <div class="overlay" id="overlay">
+                    <p class="overlay__title" id="overlay-title">Super Mario Run</p>
+                    <p class="overlay__hint" id="overlay-hint">Pressione <strong>Enter</strong> para começar</p>
+                    <p class="overlay__controls">↑ / Espaço para pular</p>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Modal de configurações (trocar nome / dificuldade) -->
+        <div class="modal" id="modal">
+            <div class="modal__box">
+
+                <!-- Painel: trocar nome -->
+                <div class="modal__panel" id="panel-name">
+                    <p class="modal__title">Trocar nome</p>
+                    <input type="text" class="modal__input" id="name-input" maxlength="12" placeholder="Seu nome" autocomplete="off"/>
+                    <p class="modal__error" id="name-error"></p>
+                    <div class="modal__actions">
+                        <button type="button" class="modal__btn modal__btn--ghost" data-close>Cancelar</button>
+                        <button type="button" class="modal__btn" id="name-save">Salvar</button>
+                    </div>
+                </div>
+
+                <!-- Painel: trocar dificuldade -->
+                <div class="modal__panel" id="panel-difficulty">
+                    <p class="modal__title">Trocar dificuldade</p>
+                    <div class="modal__difficulty">
+                        <button type="button" class="difficulty__button" data-level="facil">Fácil</button>
+                        <button type="button" class="difficulty__button" data-level="medio">Médio</button>
+                        <button type="button" class="difficulty__button" data-level="dificil">Difícil</button>
+                    </div>
+                    <div class="modal__actions">
+                        <button type="button" class="modal__btn modal__btn--ghost" data-close>Cancelar</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </body>
+</html>

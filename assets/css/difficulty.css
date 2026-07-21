@@ -1,0 +1,43 @@
+#text-difficulty {
+    margin-bottom: 16px;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    text-align: center;
+}
+
+.difficulty__group {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 300px;
+    margin-bottom: 24px;
+}
+
+.difficulty__button {
+    flex: 1;
+    padding: 14px 6px;
+    border: 3px solid var(--border-dark);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink-soft);
+    font-size: 0.62rem;
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.difficulty__button:hover {
+    transform: translateY(-2px);
+    background: #f2f4ff;
+    color: var(--ink);
+}
+
+.active__difficulty-button {
+    background: var(--brand-red);
+    color: var(--color-white);
+    box-shadow: 2px 2px 0 rgba(26, 26, 46, 0.25);
+}
+
+.active__difficulty-button:hover {
+    background: var(--brand-red-dark);
+    color: var(--color-white);
+}

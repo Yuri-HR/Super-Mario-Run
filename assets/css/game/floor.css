@@ -1,0 +1,22 @@
+.floor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 48px;
+    z-index: 10;
+    background: url(../../../assets/img/floor.png) repeat-x;
+    background-size: 512px 48px;   /* largura fixa da peça = valor do deslocamento */
+    image-rendering: pixelated;
+}
+
+/* Rola o chão deslocando o fundo exatamente uma peça: loop perfeito.
+   A duração real é definida via JS conforme a dificuldade. */
+.floor-animation {
+    animation: floor-animation 2.2s infinite linear;
+}
+
+@keyframes floor-animation {
+    from { background-position-x: 0; }
+    to   { background-position-x: -512px; }
+}

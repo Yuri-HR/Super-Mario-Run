@@ -1,0 +1,13 @@
+.clouds {
+    position: absolute;
+    top: 40px;
+    width: 320px;
+    opacity: 0.95;
+    z-index: 5;
+    animation: clouds-animation 22s infinite linear;
+}
+
+@keyframes clouds-animation {
+    from { right: -320px; }
+    to   { right: 100%; }
+}

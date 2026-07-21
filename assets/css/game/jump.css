@@ -1,0 +1,12 @@
+/* Pulo feito com transform para não conflitar com o "bottom" base do Mario */
+
+.jump {
+    animation: jump 700ms ease-out;
+}
+
+@keyframes jump {
+    0%   { transform: translateY(0); }
+    45%  { transform: translateY(-185px); }
+    55%  { transform: translateY(-185px); }
+    100% { transform: translateY(0); }
+}

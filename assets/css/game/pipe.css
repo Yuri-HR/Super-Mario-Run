@@ -1,0 +1,17 @@
+.pipe {
+    position: absolute;
+    bottom: 40px;          /* apoiado sobre o chão */
+    right: -80px;
+    width: 70px;
+    z-index: 15;
+}
+
+/* A duração real é definida via JS conforme a dificuldade escolhida */
+.pipe-animation {
+    animation: pipe-animation 1.9s infinite linear;
+}
+
+@keyframes pipe-animation {
+    from { right: -80px; }
+    to   { right: 100%; }
+}

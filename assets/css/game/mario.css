@@ -1,0 +1,16 @@
+.mario {
+    position: absolute;
+    bottom: 46px;          /* fica em pé sobre o chão */
+    left: 48px;
+    width: 60px;
+    z-index: 20;
+    will-change: transform;
+}
+
+.mario--running {
+    width: 92px;
+}
+
+.mario--dead {
+    width: 60px;
+}

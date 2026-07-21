@@ -1,0 +1,310 @@
+@import url(mario.css);
+@import url(jump.css);
+@import url(clouds.css);
+@import url(pipe.css);
+@import url(floor.css);
+
+/*================ Layout geral ===================*/
+
+main {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 20px;
+    background:
+        radial-gradient(circle at 50% -20%, #7db2ff 0%, transparent 60%),
+        linear-gradient(180deg, #5c94fc 0%, #7cb0ff 100%);
+}
+
+/*================ HUD / cabeçalho ===================*/
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    max-width: 900px;
+    padding: 16px 20px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 4px solid var(--border-dark);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-pixel);
+    font-size: 0.75rem;
+    color: var(--ink);
+}
+
+.hud__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.hud__icon {
+    width: 22px;
+    height: 22px;
+}
+
+.timer {
+    color: var(--brand-red);
+}
+
+.difficulty-badge {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    color: var(--color-white);
+    background: var(--ink-soft);
+    border: 3px solid var(--border-dark);
+}
+
+.badge--facil   { background: #3fa34d; }
+.badge--medio   { background: #e8a020; }
+.badge--dificil { background: var(--brand-red); }
+
+/*================ Área de jogo ===================*/
+
+.game-board {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    height: 500px;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 4px solid var(--border-dark);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-pixel);
+    background: linear-gradient(180deg, #5c94fc 0%, #8fc0ff 70%, #a6d3ff 100%);
+}
+
+/*================ Overlay (início / game over) ===================*/
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    text-align: center;
+    padding: 20px;
+    background: rgba(16, 20, 40, 0.55);
+    backdrop-filter: blur(2px);
+    color: var(--color-white);
+    cursor: pointer;
+    transition: opacity 0.35s ease;
+}
+
+.overlay--hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.overlay__title {
+    font-size: 1.6rem;
+    color: var(--brand-yellow);
+    text-shadow: 3px 3px 0 var(--border-dark);
+    line-height: 1.4;
+}
+
+.overlay--gameover .overlay__title {
+    color: var(--brand-red);
+    animation: pop 0.4s ease-out;
+}
+
+/* Número grande da contagem regressiva (5..1) ao retomar o jogo */
+.overlay__count {
+    font-size: 4.5rem;
+    color: var(--brand-yellow);
+    text-shadow: 4px 4px 0 var(--border-dark);
+    animation: pop 0.4s ease-out;
+}
+
+.overlay__hint {
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: #fff;
+}
+
+.overlay__controls {
+    font-size: 0.65rem;
+    color: #cdd6ff;
+}
+
+@keyframes pop {
+    0%   { transform: scale(0.4); opacity: 0; }
+    100% { transform: scale(1);   opacity: 1; }
+}
+
+/*================ Botões de canto (trocar nome / dificuldade) ===================*/
+
+.topbtn {
+    position: fixed;
+    top: 16px;
+    z-index: 50;
+    padding: 12px 14px;
+    font-size: 0.6rem;
+    color: var(--color-white);
+    background: var(--brand-red);
+    border: 3px solid var(--border-dark);
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: var(--shadow-pixel);
+    transition: transform 0.1s ease, background-color 0.2s ease;
+}
+
+.topbtn--left  { left: 16px; }
+.topbtn--right { right: 16px; }
+
+.topbtn:hover {
+    background: var(--brand-red-dark);
+    transform: translateY(-2px);
+}
+
+.topbtn:active {
+    transform: translateY(2px);
+    box-shadow: 2px 2px 0 rgba(26, 26, 46, 0.25);
+}
+
+/*================ Modal ===================*/
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(16, 20, 40, 0.6);
+    backdrop-filter: blur(2px);
+}
+
+.modal--open {
+    display: flex;
+}
+
+.modal__box {
+    width: 100%;
+    max-width: 360px;
+    padding: 28px 24px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 4px solid var(--border-dark);
+    border-radius: 16px;
+    box-shadow: var(--shadow-pixel);
+}
+
+.modal__panel {
+    display: none;
+}
+
+.modal__panel--active {
+    display: block;
+}
+
+.modal__title {
+    font-size: 0.9rem;
+    color: var(--brand-red);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.modal__input {
+    width: 100%;
+    padding: 14px;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--ink);
+    border: 3px solid var(--border-dark);
+    border-radius: 10px;
+    outline: none;
+}
+
+.modal__input:focus {
+    border-color: var(--brand-red);
+    box-shadow: 0 0 0 3px rgba(226, 59, 46, 0.2);
+}
+
+.modal__error {
+    min-height: 1em;
+    margin-top: 10px;
+    font-size: 0.55rem;
+    color: var(--brand-red);
+    text-align: center;
+}
+
+.modal__difficulty {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.modal__difficulty .difficulty__button {
+    flex: 1;
+    padding: 14px 6px;
+    font-size: 0.6rem;
+    color: var(--ink-soft);
+    background: #fff;
+    border: 3px solid var(--border-dark);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.modal__difficulty .difficulty__button:hover {
+    transform: translateY(-2px);
+    background: #f2f4ff;
+    color: var(--ink);
+}
+
+.modal__difficulty .difficulty__button.is-current {
+    background: var(--brand-red);
+    color: var(--color-white);
+}
+
+.modal__actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.modal__btn {
+    flex: 1;
+    padding: 14px;
+    font-size: 0.65rem;
+    color: var(--color-white);
+    background: var(--brand-red);
+    border: 3px solid var(--border-dark);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color 0.2s ease;
+}
+
+.modal__btn:hover { background: var(--brand-red-dark); transform: translateY(-2px); }
+
+.modal__btn--ghost {
+    background: #fff;
+    color: var(--ink-soft);
+}
+
+.modal__btn--ghost:hover { background: #f2f4ff; color: var(--ink); }
+
+/*================ Responsivo ===================*/
+
+@media (max-width: 640px) {
+    header { font-size: 0.6rem; padding: 12px; flex-wrap: wrap; justify-content: center; }
+    .game-board { height: 60vh; }
+    .overlay__title { font-size: 1.1rem; }
+    .overlay__hint { font-size: 0.65rem; }
+    .topbtn { font-size: 0.5rem; padding: 9px 10px; top: 10px; }
+    .topbtn--left { left: 10px; }
+    .topbtn--right { right: 10px; }
+    main { padding-top: 60px; }
+}
